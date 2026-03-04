@@ -1,0 +1,27 @@
+spring:
+  threads:
+    virtual:
+      enabled: true # Ativando o poder do Java 21
+
+  # Configuração do Postgres (JPA)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/finance_db
+    username: admin
+    password: password
+
+  # Configuração do MongoDB
+  # Configuração do RabbitMQ (AMQP)
+  rabbitmq:
+    host: localhost
+    port: 5672
+  mongodb:
+    uri: mongodb://localhost:27017/finance_logs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*" # Em laboratório liberamos tudo para estudo
+  tracing:
+    sampling:
+      probability: 1.0 # Rastreia 100% dos fluxos
