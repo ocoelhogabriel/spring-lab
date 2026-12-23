@@ -84,6 +84,18 @@
           <argLine>-XX:+EnableDynamicAgentLoading</argLine>
         </configuration>
       </plugin>
+      <!-- Eclipse JKube para Kubernetes -->
+      <plugin>
+        <groupId>org.eclipse.jkube</groupId>
+        <artifactId>kubernetes-maven-plugin</artifactId>
+        <version>1.16.2</version>
+      </plugin>
+      <!-- Eclipse JKube para Docker (Puro, sem K8s) -->
+      <plugin>
+        <groupId>org.eclipse.jkube</groupId>
+        <artifactId>docker-maven-plugin</artifactId>
+        <version>1.16.2</version>
+      </plugin>
     </plugins>
   </build>
 
