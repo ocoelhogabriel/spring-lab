@@ -9,6 +9,7 @@ Java 21, Spring Boot 4.0.2 e Maven pelo wrapper. Testes com JUnit 5, ArchUnit e 
 
 ## Comandos
 - Testes: `sh ./mvnw test`
+- Subir a aplicação: `sh ./mvnw spring-boot:run` (porta 8080)
 - Um teste: `sh ./mvnw test -Dtest=CalculadoraMultaTest`
 - Usar o JDK 21 (`JAVA_HOME`).
 
@@ -31,5 +32,6 @@ Tudo em `src/main/java/com/ocoelhogabriel/springlab/biblioteca/`:
 - O domínio de `s05` não depende de Spring nem de infraestrutura; o `HexagonalArchitectureTest` verifica isso.
 
 ## Atenção
-- **A aplicação não sobe sozinha** (`spring-boot:run`): `src/main/resources/application.yaml` aponta para um PostgreSQL local, mas o `pom.xml` só tem o driver do H2. Os testes passam porque usam a configuração própria, com H2.
+- A aplicação sobe com H2 em memória, sem serviço externo; os dados somem ao parar. O `InicializacaoPadraoTest` garante isso.
+- RabbitMQ e MongoDB aparecem no `application.yaml`, mas nenhum código da `main` os usa. Sem um RabbitMQ local, `/actuator/health` responde 503 (`DOWN`), embora a aplicação funcione.
 - O Actuator expõe todos os endpoints de propósito, só para estudo. Não copiar para um projeto real.
